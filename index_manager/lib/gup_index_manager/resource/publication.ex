@@ -3,7 +3,7 @@ defmodule GupIndexManager.Resource.Publication do
   alias GupIndexManager.Model.Publication
   alias GupIndexManager.Resource.Index
 
-  def create_or_update(data) do
+  def create_or_update(data, skip_unpaywall) do
     id =  Map.get(data, "id")
     attended = Map.get(data, "attended", :attended_not_found)
     data = data |> Map.put("origin_id", String.split(id, "_") |> List.last())
@@ -12,7 +12,11 @@ defmodule GupIndexManager.Resource.Publication do
     db_publication = Publication.find_by_publication_id(id)
 
     attrs = %{
-      "json" => data |> GupIndexManager.Resource.Publications.OpenAccess.set_open_access_link_status() |> JSON.encode!(),
+      "json" => case skip_unpaywall do
+        false -> GupIndexManager.Resource.Publications.OpenAccess.set_open_access_link_status(data)
+        _ -> data
+        end
+        |> JSON.encode!(),
       "attended" => attended,
       "deleted" => deleted,
       "publication_id" => id

@@ -3,11 +3,11 @@ defmodule GupIndexManagerWeb.PublicationController do
   use GupIndexManagerWeb, :controller
   alias GupIndexManager.Resource.Publication
   alias GupIndexManagerWeb.ControllerHelpers
-  def create_or_update(conn,  %{"data" => data, "api_key" => api_key}) do
+  def create_or_update(conn,  %{"data" => data, "api_key" => api_key}=params) do
 
     case ControllerHelpers.check_api_key(api_key) do
       true ->
-        json conn, Publication.create_or_update(data)
+        json conn, Publication.create_or_update(data, Map.get(params, "skip_unpaywall", false))
       false ->
         json conn, %{status: "error, unauthorized key"}
     end
