@@ -275,4 +275,42 @@ defmodule GupIndexManager.Resource.Index.Config do
       }
     }
   end
+
+  def publication_types_config do
+    %{
+        mappings: %{
+          properties: %{
+            id: %{type: "integer"},
+            code: %{type: "keyword"},
+            ref_options: %{type: "keyword"},
+            created_at: %{type: "date"},
+            updated_at: %{type: "date"},
+            label_sv: %{
+              type: "text",
+              analyzer: "swedish",
+              fields: %{
+                keyword: %{type: "keyword", ignore_above: 256}
+              }
+            },
+            label_en: %{
+              type: "text",
+              analyzer: "english",
+              fields: %{
+                keyword: %{type: "keyword", ignore_above: 256}
+              }
+            },
+            description_sv: %{
+              type: "text",
+              analyzer: "swedish"
+            },
+            description_en: %{
+              type: "text",
+              analyzer: "english"
+            },
+            has_open_access: %{type: "boolean"}
+          }
+        }
+      }
+
+  end
 end

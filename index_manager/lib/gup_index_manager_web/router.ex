@@ -40,6 +40,7 @@ defmodule GupIndexManagerWeb.Router do
     put    "/departments/:id"    , DepartmentController, :update
     put "/projects", ProjectController, :index_projects
     put "/series", SeriesController, :index_series
+    put "/index_publication_types", PublicationTypeController, :index_publication_types
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
