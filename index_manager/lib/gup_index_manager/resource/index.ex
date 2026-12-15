@@ -269,7 +269,7 @@ defmodule GupIndexManager.Resource.Index do
 
   # Get the hierarchy for a given item
   defp get_hierarchy(input_map, id, item) do
-    case item.parent_id do
+    case item["parent_id"] do
       nil -> [id]
       parent_id ->
         parent_item = Map.get(input_map, parent_id)
