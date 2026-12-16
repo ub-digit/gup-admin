@@ -76,7 +76,7 @@ defmodule GupAdmin.Model.PublicationType do
       %{
         "publication_type_code" => "publication_licentiate-thesis",
         "publication_type_id" => 19,
-        "publication_type_label" => "Licentiatsavhandling"
+        "publication_type_label" => "Licentiatavhandling"
       },
       %{
         "publication_type_code" => "publication_textbook",
