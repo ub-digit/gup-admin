@@ -22,9 +22,10 @@ export default defineEventHandler(async (event) => {
       orgdbid: dataObj.orgdbid,
       orgnr: dataObj.orgnr,
       is_internal: dataObj.is_internal,
-    },
-    parent_id: dataObj.parentid,
-    is_faculty: dataObj.is_faculty,
+      parent_id: dataObj.parentid,
+      is_faculty: dataObj.is_faculty
+    }
+    
   };
   console.log("reqObj", reqObj);
   const res = await $fetch(`${config.API_BASE_URL}/api/departments/`, {
