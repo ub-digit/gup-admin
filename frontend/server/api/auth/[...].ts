@@ -11,6 +11,7 @@ export default NuxtAuthHandler({
     GithubProvider.default({
       clientId: config.GITHUB_CLIENT_ID,
       clientSecret: config.GITHUB_CLIENT_SECRET,
+      issuer: "https://github.com/login/oauth",
       profile(profile) {
         return {
           id: profile.id.toString(),
